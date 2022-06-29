@@ -38,7 +38,7 @@ We can then configure the Helm release to use these imagestreams with the config
 
 [source,yaml]
 ----
-build
+build:
   s2i:
     jdk: "11"
     kind: ImageStreamTag
