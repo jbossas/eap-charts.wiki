@@ -9,32 +9,27 @@ It is possible to do so by:
 
 # Import unreleased images in the OpenShift image registry.
 
-The builder and runtime images for EAP are always built together. They can be imported in OpenShift image registry and used with `ImageStreams`
+The builder and runtime images for EAP are always built together. They can be imported in OpenShift image registry and used with `ImageStreams` with the shell script https://gist.github.com/jmesnil/c532b390af888ca03ff5cfc80e82b312#file-import-eap-s2i-openjdk11-sh[import-eap-s2i-openjdk11-sh] that takes 3 parameters:
+
+. the unreleased EAP S2I Builder image (e.g. `registry-proxy.engineering.redhat.com/...eap8-openjdk11-builder-openshift-rhel8...`)
+. the unreleased EAP S2I RUNTIME image (e.g. `registry-proxy.engineering.redhat.com/...eap8-openjdk11-runtime-openshift-rhel8...`)
+. the OpenShift image registry (e.g. `default-route-openshift-image-registry...`)
+
 
 [source,bash]
 ----
-EAP_S2I_BUILDER_IMAGE=registry-proxy.engineering.redhat.com/...
-EAP_S2I_RUNTIME_IMAGE=registry-proxy.engineering.redhat.com/...
-OC_IMAGE_REGISTRY=default-route-openshift-image-registry.apps.sandbox.x8i5.p1.openshiftapps.com
-
-OC_NAMESPACE=$(oc project -q)
-EAP_BUILDER_IMAGESTREAM=eap8-openjdk11-builder-openshift-rhel8
-EAP_RUNTIME_IMAGESTREAM=eap8-openjdk11-runtime-openshift-rhel8
-
-oc registry login
-docker login -u openshift -p $(oc whoami -t) $OC_IMAGE_REGISTRY
-docker pull $EAP_S2I_BUILDER_IMAGE
-docker tag $EAP_S2I_BUILDER_IMAGE $OC_IMAGE_REGISTRY/$OC_NAMESPACE/$EAP_BUILDER_IMAGESTREAM
-docker push $OC_IMAGE_REGISTRY/$OC_NAMESPACE/$EAP_BUILDER_IMAGESTREAM
-
-docker pull $EAP_S2I_RUNTIME_IMAGE
-docker tag $EAP_S2I_RUNTIME_IMAGE $OC_IMAGE_REGISTRY/$OC_NAMESPACE/$EAP_RUNTIME_IMAGESTREAM
-docker push $OC_IMAGE_REGISTRY/$OC_NAMESPACE/$EAP_RUNTIME_IMAGESTREAM
+./import-eap-s2i-openjdk11.sh \
+  registry-proxy.engineering.redhat.com/...eap8-openjdk11-builder-openshift-rhel8...
+  registry-proxy.engineering.redhat.com/...eap8-openjdk11-runtime-openshift-rhel8...
+  default-route-openshift-image-registry...
 ----
+
+At the end of the scripts the S2I images are now available in the `eap8-openjdk11-builder-openshift-rhel8`
+`eap8-openjdk11-runtime-openshift-rhel8` imagestreams.
 
 # Configure the Helm release to use EAP S2I imagestreams to build the application image.
 
-Let's assume that the unreleased EAP images have been pushed to OpenShift with the `ImageStream`:
+The unreleased EAP images have been pushed to OpenShift with the `ImageStream`:
 
 * `eap8-openjdk11-builder-openshift-rhel8`
 * `eap8-openjdk11-runtime-openshift-rhel8`
