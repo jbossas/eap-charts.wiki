@@ -69,7 +69,7 @@ build:
           destinationDir: ./eap-maven-repo
   env:
     - name: MAVEN_SETTINGS_XML
-      value: ./ocp-settings.xml
+      value: /tmp/src/ocp-settings.xml
 ----
 
 The EAP Maven repository will be present on the file system under the application source code in the directory `eap-maven-repo/maven-repository`. To be able to use it, we need to use a Maven `ocp-settings.xml` file that references it:
@@ -130,7 +130,7 @@ The simplest way to use this `ocp-settings.xml` is to store it in the applicatio
 build:
   env:
     - name: MAVEN_SETTINGS_XML
-      value: ./ocp-settings.xml
+      value: /tmp/src/ocp-settings.xml
 ----
 
 Once the Helm Release is created, S2I will inject the Docker image of the EAP Maven repository and the application will use its `tcp-settings.xml` to be able to fetch any EAP artifacts from it.
