@@ -8,7 +8,8 @@ Helm Charts for EAP are released using a GitHub action.
 
 # Release process
 
-Push the `xxx-dev` branch to the `xxx` branch to trigger the release process
+Merge the `xxx-dev` branch to the `xxx` branch to trigger the release process.
+If the `xxx` does not exist (which is the case when we do the initial release), create the `xxx` branch from the `xxx-dev`.
 
 For example, to release `eap-xp5`
 ```
