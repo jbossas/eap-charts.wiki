@@ -8,13 +8,14 @@ Helm Charts for EAP are released using a GitHub action.
 
 # Release process
 
-Push the `main` branch to the `release` branch to trigger the release process
+Push the `xxx-dev` branch to the `xxx` branch to trigger the release process
 
+For example, to release `eap-xp5`
 ```
-$ git push upstream main:release
+$ git push upstream eap-xp5-dev:eap-xp5
 ```
 
-This will trigger the GitHub action [Helm Chart Release](https://github.com/jbossas/eap-charts/actions/workflows/helm.yaml) that will release the Charts and publish them to https://jbossas.github.io/eap-charts/
+This will trigger a GitHub action that will release the Charts and publish them to https://jbossas.github.io/eap-charts/
 
 # Post release verification:
 
